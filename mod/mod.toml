@@ -1,0 +1,17 @@
+id = "autoroll"
+name = "Auto Reroll"
+version = "0.1.0"
+author = "Pavel Eliseev"
+description = "A second button beside the new game Randomize: pick the skill levels and the traits the sailor must or must not have, and the mod keeps rerolling until one matches, telling you first how many rolls that should take."
+version_message = "0.1.0: the auto-reroll button beside Randomize, with a filter panel for skill levels, traits, gender and tastes, an expected-roll count, and a search that rolls until one matches."
+required_game_version = ">= 0.1.6091"
+
+# TorpediaML reads these two tables, and the game ignores them. Keep them last, in this order.
+[torpediaml]
+# The lowest TorpediaML this mod runs on.
+required_version = "0.6.0"
+
+[torpediaml.github]
+# Where the mod is released, so that TorpediaML can offer its updates. It must be exactly this, with nothing after
+# the repository name. Each release is tagged with its version and holds autoroll-<version>.zip.
+url = "https://github.com/F0rgenet/Torpedia-AutoReroll"

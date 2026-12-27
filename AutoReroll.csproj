@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The folder players install. The build puts AutoReroll.dll into its Code folder. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>10</LangVersion>
+    <AssemblyName>AutoReroll</AssemblyName>
+    <RootNamespace>AutoReroll</RootNamespace>
+    <Deterministic>true</Deterministic>
+    <!-- Keeps the folder you build in, and any user name in its path, out of the DLL. -->
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="src\**\*.cs" />
+    <!-- ..\Utils\refs holds what build.cmd extracts: the game assemblies, TorpediaML and Harmony. One refs
+         folder in Utils serves every mod project in this folder. -->
+    <Reference Include="Torpedia" HintPath="..\Utils\refs\Torpedia.dll" Private="false" />
+    <Reference Include="TorpediaML.Loader" HintPath="..\Utils\refs\TorpediaML.Loader.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="..\Utils\refs\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Only the mod's own DLL goes into mod\Code: the game has already loaded TorpediaML and Harmony. The PDB goes
+       beside it, so that the log can name file and line when something throws, and the license beside mod.toml. -->
+  <Target Name="CopyToMod" AfterTargets="Build">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(MSBuildThisFileDirectory)mod\Code" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(MSBuildThisFileDirectory)mod\Code" Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\LICENSE" DestinationFolder="$(MSBuildThisFileDirectory)mod" />
+  </Target>
+
+</Project>
